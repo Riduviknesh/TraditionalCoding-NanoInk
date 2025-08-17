@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const asyncHandler_1 = require("../utils/asyncHandler");
+const recommendController_1 = require("../controllers/recommendController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const feedbackController_1 = require("../controllers/feedbackController");
+const router = (0, express_1.Router)();
+router.post('/', authMiddleware_1.authenticateToken, (0, asyncHandler_1.asyncHandler)(recommendController_1.generateRecommendation));
+router.post('/feedback', authMiddleware_1.authenticateToken, (0, asyncHandler_1.asyncHandler)(feedbackController_1.handleFeedback));
+exports.default = router;
